@@ -218,6 +218,85 @@ function initMotion() {
     document.querySelector('.cover h1')?.classList.add('in-view');
     setTimeout(() => document.querySelector('.cover-sub')?.classList.add('in-view'), 150);
   });
+
+  // 5. 封面轮播（左右滑动）
+  initCoverCarousel(reduced);
+}
+
+// ---------- 封面轮播 ----------
+function initCoverCarousel(reduced) {
+  const carousel = document.getElementById('cover-carousel');
+  if (!carousel) return;
+  const slides = carousel.querySelector('.cover-slides');
+  const items = [...carousel.querySelectorAll('.cover-slide')];
+  const prevBtn = document.getElementById('cover-prev');
+  const nextBtn = document.getElementById('cover-next');
+  const dotsBox = document.getElementById('cover-dots');
+  if (!items.length) return;
+
+  let index = 0;
+  let timer = null;
+
+  // 圆点
+  const dots = items.map((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', '第 ' + (i + 1) + ' 张');
+    b.addEventListener('click', () => go(i, true));
+    dotsBox.appendChild(b);
+    return b;
+  });
+
+  function go(i, user) {
+    index = (i + items.length) % items.length;
+    slides.style.transform = 'translateX(' + (-index * 100) + '%)';
+    dots.forEach((d, k) => d.classList.toggle('active', k === index));
+    if (user) restart();
+  }
+
+  function next() { go(index + 1, false); }
+  function prev() { go(index - 1, false); }
+
+  function start() {
+    if (reduced.matches) return;
+    stop();
+    timer = setInterval(next, 4500);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function restart() { start(); }
+
+  nextBtn.addEventListener('click', () => { next(); restart(); });
+  prevBtn.addEventListener('click', () => { prev(); restart(); });
+
+  // 触摸/拖拽滑动
+  let startX = null;
+  carousel.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX; stop();
+  }, { passive: true });
+  carousel.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
+    startX = null; restart();
+  }, { passive: true });
+
+  // 鼠标拖拽（桌面）
+  let mouseX = null;
+  carousel.addEventListener('mousedown', e => {
+    mouseX = e.clientX; stop();
+    e.preventDefault();
+  });
+  carousel.addEventListener('mouseup', e => {
+    if (mouseX === null) return;
+    const dx = e.clientX - mouseX;
+    if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
+    mouseX = null; restart();
+  });
+  carousel.addEventListener('mouseleave', () => {
+    if (mouseX !== null) { mouseX = null; restart(); }
+  });
+
+  go(0, false);
+  start();
 }
 
 async function render() {
@@ -230,9 +309,7 @@ async function render() {
   document.getElementById('cover-tagline').textContent = data.meta.tagline || '';
 
   if (data.meta.coverImage) {
-    const img = document.getElementById('cover-photo');
-    img.src = data.meta.coverImage;
-    img.style.display = 'block';
+    // 封面已改为轮播（6 张 cover-01~06），此处保留兼容但不再使用
   }
 
   document.getElementById('directory-groups').innerHTML = buildDirectory(data);
