@@ -167,8 +167,8 @@ button { color: inherit; font: inherit; cursor: pointer; }
 .cover {
   position: relative;
   isolation: isolate;
-  min-height: clamp(420px, 100vw, 640px);
-  padding: clamp(22px, 6.7vw, 45px) clamp(18px, 6.3vw, 42px) 0;
+  min-height: auto;
+  padding: clamp(22px, 6.7vw, 45px) clamp(18px, 6.3vw, 42px) clamp(20px, 5vw, 34px);
   overflow: hidden;
   background: radial-gradient(ellipse at 66% 66%, var(--cover-grad-a), var(--cover-grad-b) 42%, var(--cover-grad-c) 80%);
   display: flex;
@@ -199,12 +199,11 @@ button { color: inherit; font: inherit; cursor: pointer; }
 .cover-photo {
   display: block; width: 100%; height: auto; margin-top: auto; margin-bottom: 0;
 }
-/* ===== 封面轮播 cover-carousel ===== */
+/* ===== 封面下方图册轮播 cover-carousel（封面与目录之间） ===== */
 .cover-carousel {
   position: relative;
-  margin-top: auto;
-  margin-bottom: 0;
-  border-radius: 14px;
+  margin: 0;
+  border-radius: 0;
   overflow: hidden;
   background: var(--surface);
   -webkit-user-select: none; user-select: none;
@@ -248,7 +247,7 @@ button { color: inherit; font: inherit; cursor: pointer; }
 .cover-dots button.active { background: var(--accent); transform: scale(1.35); }
 .cover-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  margin-top: 12px; padding: 11px 0 20px; border-top: 1px solid var(--cover-rule);
+  margin-top: 14px; padding: 11px 0 0; border-top: 1px solid var(--cover-rule);
 }
 .cover-foot p { margin: 0; color: var(--cover-muted); font-size: var(--fs-footnote); }
 .cover-foot a { white-space: nowrap; font-weight: 700; font-size: var(--fs-caption); color: var(--accent); }
