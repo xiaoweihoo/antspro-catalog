@@ -114,7 +114,7 @@ function entryHtml(p, idx, data, list) {
     <section class="hero">
       <div class="hero-top">
         <span class="brandmark">
-          <img class="logosvg" src="images/logo.svg" alt="antspro">
+          <img class="logosvg" src="images/logo-lilac.png" alt="antspro">
         </span>
         <span class="edition">${cat.en}</span>
       </div>
