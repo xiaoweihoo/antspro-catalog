@@ -50,7 +50,6 @@ function entryHtml(p, idx, data, list) {
 
   const images = p.images && p.images.length ? p.images : [p.image].filter(Boolean);
   const mainImg = images[0] || p.image || '';
-  const gallery = images.slice(1, 5);
 
   const heroImg = mainImg
     ? `<div class="hero-stage"><img src="${mainImg}" alt="${p.name}">${lightWaveOverlay(p.id)}</div>`
@@ -58,11 +57,18 @@ function entryHtml(p, idx, data, list) {
 
   let pictures = '';
   if (mainImg) {
-    const thumbs = gallery.map(g => `<div class="tile"><img src="${g}" alt="${p.name}" loading="lazy"></div>`).join('');
+    // 多图左右滑动画廊：所有图（含主图）都可滑动浏览
+    const allImgs = images.length ? images : [mainImg];
     pictures = `
-    <div class="detail-pictures">
-      <div class="picture-main"><img src="${mainImg}" alt="${p.name}" loading="lazy"></div>
-      ${thumbs ? `<div class="angles">${thumbs}</div>` : ''}
+    <div class="pic-gallery" data-product="${p.id}">
+      <div class="pic-track">
+        ${allImgs.map((g, gi) => `<div class="pic-slide"><img src="${g}" alt="${p.name} ${gi + 1}" loading="lazy"></div>`).join('')}
+      </div>
+      ${allImgs.length > 1 ? `
+      <button class="pic-arrow pic-prev" aria-label="上一张">‹</button>
+      <button class="pic-arrow pic-next" aria-label="下一张">›</button>
+      <div class="pic-dots">${allImgs.map((_, gi) => `<button aria-label="第 ${gi + 1} 张"></button>`).join('')}</div>
+      ` : ''}
     </div>`;
   }
 
@@ -221,6 +227,9 @@ function initMotion() {
 
   // 5. 封面轮播（左右滑动）
   initCoverCarousel(reduced);
+
+  // 6. 产品多图滑动
+  initPicGalleries(reduced);
 }
 
 // ---------- 封面轮播 ----------
@@ -297,6 +306,54 @@ function initCoverCarousel(reduced) {
 
   go(0, false);
   start();
+}
+
+// ---------- 产品多图滑动（每个产品下方的小图） ----------
+function initPicGalleries(reduced) {
+  document.querySelectorAll('.pic-gallery').forEach(g => {
+    const track = g.querySelector('.pic-track');
+    const slides = [...g.querySelectorAll('.pic-slide')];
+    const prevBtn = g.querySelector('.pic-prev');
+    const nextBtn = g.querySelector('.pic-next');
+    const dots = [...g.querySelectorAll('.pic-dots button')];
+    if (slides.length < 2) return;
+
+    let index = 0;
+    function go(i) {
+      index = (i + slides.length) % slides.length;
+      track.style.transform = 'translateX(' + (-index * 100) + '%)';
+      dots.forEach((d, k) => d.classList.toggle('active', k === index));
+    }
+    function next() { go(index + 1); }
+    function prev() { go(index - 1); }
+
+    if (nextBtn) nextBtn.addEventListener('click', next);
+    if (prevBtn) prevBtn.addEventListener('click', prev);
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+
+    // 触摸滑动
+    let startX = null;
+    g.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    g.addEventListener('touchend', e => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
+      startX = null;
+    }, { passive: true });
+
+    // 鼠标拖拽
+    let mouseX = null;
+    g.addEventListener('mousedown', e => { mouseX = e.clientX; e.preventDefault(); });
+    g.addEventListener('mouseup', e => {
+      if (mouseX === null) return;
+      const dx = e.clientX - mouseX;
+      if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
+      mouseX = null;
+    });
+    g.addEventListener('mouseleave', () => { mouseX = null; });
+
+    go(0);
+  });
 }
 
 async function render() {

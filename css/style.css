@@ -357,35 +357,49 @@ button { color: inherit; font: inherit; cursor: pointer; }
   white-space: nowrap;
 }
 
-/* 图片画廊 */
-.detail-pictures {
-  --tile-gap: clamp(3px, 1.03vw, 7px);
-  --tile-height: clamp(73px, 22.3vw, 146px);
-  display: grid;
-  grid-template-columns: minmax(0, 1.22fr) minmax(0, 2fr);
-  gap: var(--tile-gap);
-  margin-top: 6px;
-}
-.picture-main {
-  position: relative; isolation: isolate; min-width: 0; min-height: 0; overflow: hidden;
+/* 多图左右滑动画廊 */
+.pic-gallery {
+  position: relative; isolation: isolate;
+  margin-top: 6px; overflow: hidden; border-radius: 12px;
   background: radial-gradient(ellipse at 47% 46%, var(--surface-2), var(--surface) 79%);
+  -webkit-user-select: none; user-select: none;
 }
-.picture-main img {
+.pic-track {
+  display: flex;
+  transition: transform .45s cubic-bezier(.22,.61,.36,1);
+  will-change: transform;
+}
+.pic-slide {
+  flex: 0 0 100%; min-width: 0; aspect-ratio: 4 / 3;
+  display: flex; align-items: center; justify-content: center;
+}
+.pic-slide img {
   display: block; width: 100%; height: 100%;
-  object-fit: cover; min-height: 100%;
+  object-fit: cover;
 }
-.angles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, var(--tile-height));
-  gap: var(--tile-gap);
+.pic-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--rule-strong);
+  background: rgba(21,14,48,.58); color: var(--paper);
+  font-size: 20px; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; z-index: 2;
+  backdrop-filter: blur(3px);
 }
-.angles .tile {
-  background: var(--surface); overflow: hidden; min-width: 0;
+.pic-arrow:hover { background: rgba(170,127,208,.42); border-color: var(--accent); }
+.pic-prev { left: 9px; }
+.pic-next { right: 9px; }
+.pic-dots {
+  position: absolute; bottom: 9px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 6px; z-index: 2;
 }
-.angles .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.angles .tile:only-child { grid-column: 1 / -1; grid-row: 1 / -1; }
-.angles .tile:nth-child(3):last-child { grid-column: 1 / -1; }
+.pic-dots button {
+  width: 7px; height: 7px; border-radius: 50%; border: none; padding: 0;
+  background: rgba(255,255,255,.38); cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.pic-dots button.active { background: var(--accent); transform: scale(1.35); }
 
 /* 规格说明 spec */
 .spec-head {
@@ -504,9 +518,8 @@ footer {
   .facts div:first-child { grid-column: 1 / -1; border-inline-start: 0; border-bottom: 1px solid var(--rule); }
   .facts div { padding: 6px 10px; }
 
-  /* 画廊：主图两列变通栏，多图缩略保持方格 */
-  .detail-pictures { grid-template-columns: 1fr; }
-  .angles { grid-template-rows: repeat(2, clamp(110px, 34vw, 160px)); }
+  /* 多图滑动画廊：移动端保持通栏滑动 */
+  .pic-gallery { aspect-ratio: auto; }
 
   /* 特性列表：两列变单列，更易扫读 */
   .annotation-key { grid-template-columns: 1fr; }
