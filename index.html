@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANTSPRO 装备图册</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="2765c">
+  <div class="catalog" id="catalog">
+    <!-- 封面 -->
+    <header class="cover" id="cover">
+      <div class="cover-top">
+        <span class="brandmark">
+          <img class="logosvg" src="images/logo.svg" alt="antspro">
+        </span>
+        <span class="edition" id="cover-edition">26/27 雪季</span>
+      </div>
+      <h1 id="cover-title">图册</h1>
+      <div class="cover-sub" id="cover-sub">滑雪装备系列</div>
+      <img class="cover-photo" id="cover-photo" alt="装备图册封面" style="display:none">
+      <div class="cover-foot">
+        <p id="cover-tagline">Born to Explore · Built to Protect</p>
+        <a href="#directory">产品目录 ↓</a>
+      </div>
+    </header>
+
+    <!-- 目录 -->
+    <nav class="directory" id="directory">
+      <details open>
+        <summary>产品目录</summary>
+        <div class="directory-groups" id="directory-groups"></div>
+      </details>
+    </nav>
+
+    <!-- 产品条目 -->
+    <main id="main"></main>
+
+    <footer>© <span id="year"></span> ANTSPRO · Built to Protect</footer>
+  </div>
+
+  <script src="js/motion.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,807 @@
+{
+  "meta": {
+    "brand": "ANTSPRO",
+    "title": "装备图册",
+    "coverTitle": "图册",
+    "subtitle": "26/27 雪季",
+    "edition": "26/27 雪季",
+    "tagline": "Born to Explore · Built to Protect",
+    "categories": [
+      {
+        "id": "gear",
+        "name": "护具",
+        "en": "PROTECTION"
+      },
+      {
+        "id": "clothing",
+        "name": "服装",
+        "en": "APPAREL"
+      },
+      {
+        "id": "gloves",
+        "name": "手套",
+        "en": "GLOVES"
+      },
+      {
+        "id": "goggles",
+        "name": "滑雪镜",
+        "en": "GOGGLES"
+      },
+      {
+        "id": "accessory",
+        "name": "配件",
+        "en": "ACCESSORIES"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "262701001",
+      "name": "calm core wool 羊毛T恤",
+      "en": "calm core",
+      "series": "calm core 系列",
+      "category": "clothing",
+      "price": 499,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "黑色"
+      ],
+      "image": "images/placeholder.svg",
+      "tags": [
+        "calm core 系列"
+      ],
+      "desc": "",
+      "status": "active"
+    },
+    {
+      "id": "262701006",
+      "name": "肩部耐磨拼接羊毛短袖",
+      "en": "Playtop 联名羊毛短袖",
+      "series": "Playtop 联名",
+      "category": "clothing",
+      "price": 399,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "惜霜银",
+        "晴山蓝"
+      ],
+      "image": "images/placeholder.svg",
+      "tags": [
+        "Playtop 联名"
+      ],
+      "desc": "",
+      "status": "active"
+    },
+    {
+      "id": "262702001",
+      "name": "可折叠羊毛运动帽",
+      "en": "Playtop 联名羊毛运动帽",
+      "series": "Playtop 联名",
+      "category": "accessory",
+      "price": 299,
+      "currency": "CNY",
+      "sizes": [
+        "one size"
+      ],
+      "colors": [
+        "桃夭粉",
+        "雪系白",
+        "飞岩黑"
+      ],
+      "image": "images/placeholder.svg",
+      "tags": [
+        "Playtop 联名"
+      ],
+      "desc": "",
+      "status": "active"
+    },
+    {
+      "id": "262703001",
+      "name": "云甲XRD滑雪护臀",
+      "en": "Carapace XRD Ski Impact Shorts · Unisex",
+      "series": "云甲系列",
+      "category": "gear",
+      "price": 698,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "暗夜蓝"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_1386.jpg",
+      "tags": [
+        "云甲系列"
+      ],
+      "desc": "云甲系列（Carapace）XRD 护臀，针对尾椎与坐骨区域分区加厚，全山滑行不束缚动作；可内穿滑雪裤，男女同款。26/27 雪季新款。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_1386.jpg"
+      ]
+    },
+    {
+      "id": "262703002",
+      "name": "云甲XRD滑雪护膝",
+      "en": "Carapace XRD Ski Knee Guards · Unisex",
+      "series": "云甲系列",
+      "category": "gear",
+      "price": 468,
+      "currency": "CNY",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "暗夜蓝"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_1337.jpg",
+      "tags": [
+        "云甲系列"
+      ],
+      "desc": "云甲系列 XRD 护膝，按膝关节运动轨迹分区，深蹲与刻滑不顶腿；上下端口止滑，减少滑行中下滑，男女同款。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_1337.jpg"
+      ]
+    },
+    {
+      "id": "262703003",
+      "name": "云甲XRD女款护臀",
+      "en": "Carapace XRD Ski Impact Shorts · Women",
+      "series": "云甲系列",
+      "category": "gear",
+      "price": 698,
+      "currency": "CNY",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "暗夜蓝"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_1601.jpg",
+      "tags": [
+        "云甲系列"
+      ],
+      "desc": "按女性身形单独打版的云甲 XRD 护臀，尾椎与坐骨重点加厚，腰腿比例贴合，内穿滑雪裤不堆料。26/27 雪季。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_1601.jpg"
+      ]
+    },
+    {
+      "id": "262703004",
+      "name": "云甲XRD女款护甲",
+      "en": "Carapace XRD Armor Jacket · Women",
+      "series": "云甲系列",
+      "category": "gear",
+      "price": 1298,
+      "currency": "CNY",
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "暗夜蓝"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_1622.jpg",
+      "tags": [
+        "云甲系列"
+      ],
+      "desc": "云甲系列女款护甲，胸部、肩部、背部与肘部分区防护，XRD 材料受冲击瞬间吸能；按女性曲线贴合，内穿不显臃肿。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_1622.jpg"
+      ]
+    },
+    {
+      "id": "262703005",
+      "name": "云甲XRD男款护甲",
+      "en": "Carapace XRD Armor Jacket · Men",
+      "series": "云甲系列",
+      "category": "gear",
+      "price": 1298,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "暗夜蓝"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_1346.jpg",
+      "tags": [
+        "云甲系列"
+      ],
+      "desc": "云甲系列男款护甲，胸、肩、背、肘多区域分区防护，XRD 非牛顿流体吸能；亚洲版型内穿，活动不受限。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_1346.jpg"
+      ]
+    },
+    {
+      "id": "262703006",
+      "name": "极光MAX极护护臀",
+      "en": "Aurora MAX XRD Impact Shorts",
+      "series": "极光系列",
+      "category": "gear",
+      "price": 998,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "墨染",
+        "黛雾紫"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_1109_6e303e05-51c7-4f89-88b5-6bd3927ab41c.jpg",
+      "tags": [
+        "极光系列"
+      ],
+      "desc": "极光系列顶配护臀，XRD 分区加厚覆盖尾椎与坐骨，适合公园与高频摔坐场景；在稳定性与灵活性之间取平衡。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_1109_6e303e05-51c7-4f89-88b5-6bd3927ab41c.jpg"
+      ]
+    },
+    {
+      "id": "262703007",
+      "name": "极光MAX极护护膝",
+      "en": "Aurora MAX XRD Knee Guards",
+      "series": "极光系列",
+      "category": "gear",
+      "price": 798,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "墨染",
+        "黛雾紫"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_1144.jpg",
+      "tags": [
+        "极光系列"
+      ],
+      "desc": "极光系列顶配护膝，髌骨与膝侧重点防护，屈伸跟随不顶腿；适合刻滑、公园与野雪场景。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_1144.jpg"
+      ]
+    },
+    {
+      "id": "262703008",
+      "name": "极光CORE核心护臀",
+      "en": "Aurora CORE XRD Impact Shorts",
+      "series": "极光系列",
+      "category": "gear",
+      "price": 898,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "墨染",
+        "月尘灰",
+        "丁香紫",
+        "烟粉"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_0963.jpg",
+      "tags": [
+        "极光系列"
+      ],
+      "desc": "极光系列主力款护臀，XRD 缓冲覆盖尾椎与坐骨，兼顾轻量与防护，适合日常刷道与进阶练习。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_0963.jpg"
+      ]
+    },
+    {
+      "id": "262703009",
+      "name": "极光CORE核心护膝",
+      "en": "Aurora CORE XRD Knee Guards",
+      "series": "极光系列",
+      "category": "gear",
+      "price": 698,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "墨染",
+        "月尘灰",
+        "丁香紫",
+        "烟粉"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_1011.jpg",
+      "tags": [
+        "极光系列"
+      ],
+      "desc": "极光系列主力款护膝，按膝部受力分区布置 XRD 缓冲，屈膝顺滑、滑行中不易下滑。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_1011.jpg"
+      ]
+    },
+    {
+      "id": "262703010",
+      "name": "极光AIR轻羽护臀",
+      "en": "Aurora AIR XRD Impact Shorts",
+      "series": "极光系列",
+      "category": "gear",
+      "price": 798,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "墨染",
+        "月尘灰",
+        "丁香紫",
+        "烟粉"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_1432.jpg",
+      "tags": [
+        "极光系列"
+      ],
+      "desc": "极光系列最轻的护臀，轻薄透气、贴身不闷，适合追求轻量的进阶滑手，也适合刚过新手期的雪友。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_1432.jpg"
+      ]
+    },
+    {
+      "id": "262703011",
+      "name": "极光AIR轻羽护膝",
+      "en": "Aurora AIR XRD Knee Guards",
+      "series": "极光系列",
+      "category": "gear",
+      "price": 598,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "墨染",
+        "月尘灰",
+        "丁香紫",
+        "烟粉"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_1412.jpg",
+      "tags": [
+        "极光系列"
+      ],
+      "desc": "极光系列最轻的护膝，薄而贴、屈伸无负担；适合已过新手期、需要日常防护的滑手。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_1412.jpg"
+      ]
+    },
+    {
+      "id": "262703012",
+      "name": "翅甲羊毛护膝",
+      "en": "Elytra Wool Knee Guards",
+      "series": "翅甲系列",
+      "category": "gear",
+      "price": 598,
+      "currency": "CNY",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "S"
+      ],
+      "colors": [
+        "月尘灰",
+        "樱灰紫",
+        "烟粉"
+      ],
+      "image": "images/placeholder.svg",
+      "tags": [
+        "翅甲系列"
+      ],
+      "desc": "",
+      "status": "active"
+    },
+    {
+      "id": "262703013",
+      "name": "云甲XRD女款护背",
+      "en": "Carapace XRD Back Protector · Women",
+      "series": "云甲系列",
+      "category": "gear",
+      "price": 798,
+      "currency": "CNY",
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "暗夜蓝"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_1797.jpg",
+      "tags": [
+        "云甲系列"
+      ],
+      "desc": "云甲系列女款护背，覆盖脊柱并延展至腰背，XRD 吸能层内穿不硌；按女性背部曲线贴合。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_1797.jpg"
+      ]
+    },
+    {
+      "id": "262703014",
+      "name": "云甲XRD男款护背",
+      "en": "Carapace XRD Back Protector · Men",
+      "series": "云甲系列",
+      "category": "gear",
+      "price": 798,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "暗夜蓝"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_1899.jpg",
+      "tags": [
+        "云甲系列"
+      ],
+      "desc": "云甲系列男款护背，脊柱与腰背分区防护，XRD 吸收冲击；亚洲版型内穿，抬臂不受限。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_1899.jpg"
+      ]
+    },
+    {
+      "id": "262703015",
+      "name": "翅甲保暖护背",
+      "en": "Elytra Thermal Back Protector",
+      "series": "翅甲系列",
+      "category": "gear",
+      "price": 598,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "远山紫",
+        "墨染"
+      ],
+      "image": "images/placeholder.svg",
+      "tags": [
+        "翅甲系列"
+      ],
+      "desc": "",
+      "status": "active"
+    },
+    {
+      "id": "262701002",
+      "name": "Mesh 羽绒内胆",
+      "en": "Mesh Down Jacket",
+      "series": "Mesh 系列",
+      "category": "clothing",
+      "price": 698,
+      "currency": "CNY",
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "墨染",
+        "胭脂红",
+        "烟粉",
+        "远山紫",
+        "冰川白"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_1929.jpg",
+      "tags": [
+        "Mesh 系列"
+      ],
+      "desc": "Mesh 羽绒内胆，轻薄保暖的中间层，可与护甲或外套叠穿；男女同款，收纳体积小，雪场与日常都能穿。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_1929.jpg"
+      ]
+    },
+    {
+      "id": "262701003",
+      "name": "Mesh 羽绒七分裤",
+      "en": "Mesh Cropped Down Pants",
+      "series": "Mesh 系列",
+      "category": "clothing",
+      "price": 598,
+      "currency": "CNY",
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "墨染",
+        "胭脂红",
+        "烟粉",
+        "远山紫",
+        "冰川白"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_2092.jpg",
+      "tags": [
+        "Mesh 系列"
+      ],
+      "desc": "Mesh 系列羽绒七分裤，轻薄保暖、活动不受限；适合雪场叠穿与日常保暖，男女同款。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_2092.jpg"
+      ]
+    },
+    {
+      "id": "262701004",
+      "name": "鹅绒服1000蓬",
+      "en": "Apex Down Jacket 1000FP",
+      "series": "APEX 系列",
+      "category": "clothing",
+      "price": 2198,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "黛雾紫",
+        "银灰色"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/260724_2265_1600x2000_0ff6e957-48fc-4f73-b75a-deb9bca1c99c.jpg",
+      "tags": [
+        "APEX 系列"
+      ],
+      "desc": "Apex 鹅绒服采用 1000 蓬鹅绒，轻量高保暖；适合雪场低温与日常通勤，可作外层或中间层。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/260724_2265_1600x2000_0ff6e957-48fc-4f73-b75a-deb9bca1c99c.jpg"
+      ]
+    },
+    {
+      "id": "262701005",
+      "name": "Aura 羽绒中间层",
+      "en": "Aura Down Mid Layer",
+      "series": "Aura 系列",
+      "category": "clothing",
+      "price": 798,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "黛雾紫",
+        "烟粉",
+        "冰川灰"
+      ],
+      "image": "https://antspro.cc/cdn/shop/files/17_e8a2da9d-6861-4ac2-8292-32abac7e78e4.jpg",
+      "tags": [
+        "Aura 系列"
+      ],
+      "desc": "Aura 联名款羽绒中间层，轻量保暖，可内搭护甲或单穿；剪裁利落，雪场与城市都能穿。",
+      "status": "active",
+      "images": [
+        "https://antspro.cc/cdn/shop/files/17_e8a2da9d-6861-4ac2-8292-32abac7e78e4.jpg"
+      ]
+    },
+    {
+      "id": "262702002",
+      "name": "Pulse 羊毛滑雪袜",
+      "en": "Pulse Line Wool Ski Socks",
+      "series": "Pulse 系列",
+      "category": "accessory",
+      "price": 128,
+      "currency": "CNY",
+      "sizes": [
+        "M（36-39码）",
+        "L（39-43码）"
+      ],
+      "colors": [
+        "烟粉蓝",
+        "燕麦棕",
+        "夜泊蓝"
+      ],
+      "image": "images/placeholder.svg",
+      "tags": [
+        "Pulse 系列"
+      ],
+      "desc": "",
+      "status": "active"
+    },
+    {
+      "id": "262704001",
+      "name": "Pulse 风琴护腕手套",
+      "en": "Pulse Wrist Guard Gloves",
+      "series": "Pulse 系列",
+      "category": "gloves",
+      "price": 268,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "墨染",
+        "胭脂红",
+        "烟粉",
+        "染雾蓝",
+        "月尘灰",
+        "云麦色"
+      ],
+      "image": "images/placeholder.svg",
+      "tags": [
+        "Pulse 系列"
+      ],
+      "desc": "",
+      "status": "active"
+    },
+    {
+      "id": "262704002",
+      "name": "暖呼呼手套内胆",
+      "en": "Pulse Mellow Glove Liner",
+      "series": "Pulse 系列",
+      "category": "gloves",
+      "price": 128,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "墨染",
+        "云初白",
+        "小熊猫色"
+      ],
+      "image": "images/placeholder.svg",
+      "tags": [
+        "Pulse 系列"
+      ],
+      "desc": "",
+      "status": "active"
+    },
+    {
+      "id": "262704003",
+      "name": "羊毛手套内胆",
+      "en": "Pulse Woolfit Glove Liner",
+      "series": "Pulse 系列",
+      "category": "gloves",
+      "price": 168,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "墨染"
+      ],
+      "image": "images/placeholder.svg",
+      "tags": [
+        "Pulse 系列"
+      ],
+      "desc": "",
+      "status": "active"
+    },
+    {
+      "id": "262704004",
+      "name": "Pulse Base 手套内胆",
+      "en": "Pulse Base Glove Liner",
+      "series": "Pulse 系列",
+      "category": "gloves",
+      "price": 98,
+      "currency": "CNY",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "墨染"
+      ],
+      "image": "images/placeholder.svg",
+      "tags": [
+        "Pulse 系列"
+      ],
+      "desc": "",
+      "status": "active"
+    },
+    {
+      "id": "262706001",
+      "name": "Swans 联名滑雪镜",
+      "en": "Antspro × Swans Ski Goggles",
+      "series": "Swans 联名",
+      "category": "goggles",
+      "price": 2495,
+      "currency": "CNY",
+      "sizes": [
+        "one size"
+      ],
+      "colors": [
+        "烟粉",
+        "胭脂红",
+        "墨染",
+        "黛雾紫",
+        "染雾蓝"
+      ],
+      "image": "images/placeholder.svg",
+      "tags": [
+        "Swans 联名"
+      ],
+      "desc": "",
+      "status": "active"
+    }
+  ]
+}

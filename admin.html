@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产品后台 - ANTSPRO</title>
+  <style>
+    :root { --bg:#0e0e10; --panel:#17171b; --border:#2c2c34; --text:#e8e8ec; --muted:#9a9aa6; --accent:#e63946; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; padding:24px; }
+    h1 { font-size:24px; margin-bottom:4px; }
+    .sub { color:var(--muted); font-size:13px; margin-bottom:24px; }
+    .toolbar { display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+    button, .btn {
+      background:var(--accent); color:#fff; border:none; padding:10px 18px; border-radius:8px;
+      cursor:pointer; font-size:14px; font-weight:600;
+    }
+    .btn.ghost { background:var(--panel); border:1px solid var(--border); color:var(--text); }
+    input, select, textarea {
+      background:var(--panel); border:1px solid var(--border); color:var(--text);
+      padding:9px 12px; border-radius:8px; font-size:14px; width:100%; font-family:inherit;
+    }
+    textarea { min-height:70px; resize:vertical; }
+    label { font-size:13px; color:var(--muted); margin-bottom:4px; display:block; }
+    .field { margin-bottom:14px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:16px; }
+    .card h2 { font-size:17px; margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:10px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:600; }
+    .thumb { width:40px; height:50px; object-fit:cover; border-radius:4px; background:#000; }
+    .actions { display:flex; gap:8px; }
+    .actions button { padding:4px 10px; font-size:12px; }
+    .danger { background:#333; }
+    .hint { background:#1a221a; border:1px solid #2c3a2c; border-radius:8px; padding:12px 14px; font-size:13px; color:#9fbf9f; margin-bottom:20px; line-height:1.7; }
+    code { background:#000; padding:2px 6px; border-radius:4px; font-size:12px; }
+    @media (max-width:640px){ .grid2{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <h1>产品管理后台</h1>
+  <div class="sub">ANTSPRO 图册内容管理系统 · 数据保存到 <code>data/products.json</code></div>
+
+  <div class="hint">
+    <b>使用说明：</b>填写下方表单可新增/编辑产品。图片建议放到 <code>images/</code> 目录，图片路径填相对路径如 <code>images/knee-a.jpg</code>，或直接粘贴图片 URL。<br>
+    也可通过对话让助手录入：把产品信息发给小莫，由小莫写入 JSON。
+  </div>
+
+  <div class="toolbar">
+    <button onclick="addProduct()">➕ 新增产品</button>
+    <button class="btn ghost" onclick="exportJson()">⬇ 导出 JSON</button>
+    <button class="btn ghost" onclick="importJson()">⬆ 导入 JSON</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="doImport(this)">
+  </div>
+
+  <div class="card">
+    <h2>产品列表（<span id="count">0</span>）</h2>
+    <table id="list"></table>
+  </div>
+
+  <div class="card" id="editor" style="display:none">
+    <h2 id="editorTitle">编辑产品</h2>
+    <div class="field"><label>产品名（中文）*</label><input id="f_name"></div>
+    <div class="grid2">
+      <div class="field"><label>英文/系列名</label><input id="f_en"></div>
+      <div class="field"><label>系列</label><input id="f_series"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>分类 *</label><select id="f_category"></select></div>
+      <div class="field"><label>价格 *（数字）</label><input id="f_price" type="number"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>币种</label><select id="f_currency"><option value="CNY">¥ CNY</option><option value="USD">$ USD</option></select></div>
+      <div class="field"><label>状态</label><select id="f_status"><option value="active">在售</option><option value="soldout">售罄</option></select></div>
+    </div>
+    <div class="field"><label>尺寸/规格（用逗号分隔，如 S,M,L,XL）</label><input id="f_sizes"></div>
+    <div class="field"><label>图片路径 / URL</label><input id="f_image"></div>
+    <div class="field"><label>标签（用逗号分隔）</label><input id="f_tags"></div>
+    <div class="field"><label>材质 / 技术特性</label><textarea id="f_texture"></textarea></div>
+    <div class="field"><label>描述 / 适用人群</label><textarea id="f_desc"></textarea></div>
+    <div class="toolbar">
+      <button onclick="saveProduct()">💾 保存</button>
+      <button class="btn ghost" onclick="cancelEdit()">取消</button>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

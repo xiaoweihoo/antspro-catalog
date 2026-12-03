@@ -1,0 +1,248 @@
+async function loadProducts() {
+  const res = await fetch('data/products.json');
+  return await res.json();
+}
+
+function fmtPrice(p) {
+  if (p.currency === 'CNY') return '¥' + p.price;
+  if (p.currency === 'USD') return '$' + p.price.toFixed(2);
+  return p.price;
+}
+
+function categoryName(data, id) {
+  const c = data.meta.categories.find(x => x.id === id);
+  return c || { id, name: id, en: '' };
+}
+
+// 产品主图上的流动光带 overlay（复刻 RIDE 的暖橙流光动效）
+function lightWaveOverlay(id) {
+  return `
+  <svg class="light-overlay" viewBox="0 0 440 440" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="glow-${id}">
+        <stop offset="0" stop-color="currentColor" stop-opacity="0.8"/>
+        <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="blur-${id}"><feGaussianBlur stdDeviation="11"/></filter>
+    </defs>
+    <g class="ambient-light" filter="url(#blur-${id})">
+      <circle cx="110" cy="140" r="80" fill="url(#glow-${id})"
+        data-ride-motion="transform"
+        data-values="110 140;260 90;320 180;110 140"
+        data-duration="8.4" data-times="0;0.36;0.69;1"
+        data-splines="0.35 0 0.61 1;0.35 0 0.61 1;0.35 0 0.61 1"
+        data-transform="translate"/>
+    </g>
+    <path class="light-wave" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" filter="url(#blur-${id})" opacity="0.55"
+      d="M-54 413 C40 393 91 305 164 266 C248 221 273 202 325 146 C369 98 418 70 500 83"
+      data-ride-motion="d"
+      data-values="M-54 413 C40 393 91 305 164 266 C248 221 273 202 325 146 C369 98 418 70 500 83;M-54 431 C42 410 84 341 167 268 C223 219 280 240 342 169 C395 106 418 68 500 71;M-54 395 C35 364 94 293 167 248 C249 198 276 224 335 158 C378 109 420 83 500 93;M-54 413 C40 393 91 305 164 266 C248 221 273 202 325 146 C369 98 418 70 500 83"
+      data-duration="8.4" data-times="0;0.29;0.63;1"
+      data-splines="0.37 0 0.60 1;0.35 0 0.63 1;0.37 0 0.60 1"/>
+  </svg>`;
+}
+
+function entryHtml(p, idx, data, list) {
+  const cat = categoryName(data, p.category);
+  const price = fmtPrice(p);
+  const sizes = (p.sizes || []).join(' / ');
+
+  const images = p.images && p.images.length ? p.images : [p.image].filter(Boolean);
+  const mainImg = images[0] || p.image || '';
+  const gallery = images.slice(1, 5);
+
+  const heroImg = mainImg
+    ? `<div class="hero-stage"><img src="${mainImg}" alt="${p.name}">${lightWaveOverlay(p.id)}</div>`
+    : '';
+
+  let pictures = '';
+  if (mainImg) {
+    const thumbs = gallery.map(g => `<div class="tile"><img src="${g}" alt="${p.name}" loading="lazy"></div>`).join('');
+    pictures = `
+    <div class="detail-pictures">
+      <div class="picture-main"><img src="${mainImg}" alt="${p.name}" loading="lazy"></div>
+      ${thumbs ? `<div class="angles">${thumbs}</div>` : ''}
+    </div>`;
+  }
+
+  const features = p.features || [];
+  let annotation = '';
+  if (features.length) {
+    annotation = `
+    <div class="spec-head"><h4>结构与材质</h4></div>
+    <ul class="annotation-key">
+      ${features.map((f, i) => `
+        <li>
+          <span class="annotation-number">${i + 1}</span>
+          <p><strong>${f.title || ''}</strong>${f.text || f}</p>
+        </li>`).join('')}
+    </ul>`;
+  }
+
+  const specs = p.specs || [];
+  let specList = '';
+  if (specs.length) {
+    specList = `
+    <div class="spec-head"><h4>规格参数</h4></div>
+    <dl class="spec-list">
+      ${specs.map(s => `<div><dt>${s.k}</dt><dd>${s.v}</dd></div>`).join('')}
+    </dl>`;
+  }
+
+  let sizeTable = '';
+  if (p.sizeTable && p.sizeTable.length) {
+    sizeTable = `
+    <div class="spec-head"><h4>尺码表</h4></div>
+    <table class="size-table">
+      ${p.sizeTable.map((row, ri) => {
+        const cells = row.map(c => ri === 0 ? `<th>${c}</th>` : `<td>${c}</td>`).join('');
+        return `<tr>${cells}</tr>`;
+      }).join('')}
+    </table>`;
+  }
+
+  const desc = p.desc ? `<p class="uses"><b>适用</b>${p.desc}</p>` : '';
+  const tagline = p.en ? `<div class="detail-model">${p.en}</div>` : '';
+  const colors = (p.colors && p.colors.length) ? p.colors.join(' / ') : '';
+
+  const prev = idx > 0 ? list[idx - 1] : null;
+  const next = idx < list.length - 1 ? list[idx + 1] : null;
+
+  return `
+  <article class="entry" id="p-${p.id}">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="brandmark">
+          <img class="logosvg" src="images/logo.svg" alt="antspro">
+        </span>
+        <span class="edition">${cat.en}</span>
+      </div>
+      <h2 class="reveal">${p.name}</h2>
+      <div class="hero-model">${p.series || cat.name}</div>
+      ${heroImg}
+    </section>
+
+    <section class="detail">
+      <div class="detail-subheading">
+        <h3>${p.name}</h3>
+        ${tagline}
+      </div>
+      <dl class="facts">
+        <div><dt>零售价</dt><dd>${price}</dd></div>
+        <div><dt>分类</dt><dd>${cat.name}</dd></div>
+        <div><dt>尺寸</dt><dd>${sizes || '—'}</dd></div>
+        ${colors ? `<div><dt>颜色</dt><dd>${colors}</dd></div>` : ''}
+      </dl>
+      ${pictures}
+      ${annotation}
+      ${specList}
+      ${sizeTable}
+      ${desc}
+    </section>
+
+    <nav class="chapter-links" aria-label="产品翻页">
+      ${prev ? `<a href="#p-${prev.id}">← ${prev.name}</a>` : `<a href="#directory">产品目录</a>`}
+      ${next ? `<a href="#p-${next.id}">${next.name} →</a>` : `<a href="#directory">产品目录</a>`}
+    </nav>
+  </article>`;
+}
+
+function buildDirectory(data) {
+  const groups = data.meta.categories.map(c => ({
+    ...c,
+    products: data.products.filter(p => p.category === c.id)
+  })).filter(g => g.products.length > 0);
+
+  return groups.map(g => `
+    <div>
+      <h2>${g.name} · ${g.en}</h2>
+      <ul>
+        ${g.products.map(p => `
+          <a href="#p-${p.id}"><strong>${p.name}</strong><small>${fmtPrice(p)}</small></a>
+        `).join('')}
+      </ul>
+    </div>`).join('');
+}
+
+// ---------- 动效：平滑滚动 + reveal + 光带动画 ----------
+function initMotion() {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // 1. 平滑锚点滚动（目录 / 翻页）
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    const el = target.matches('[tabindex="-1"], .entry, summary')
+      ? target
+      : target;
+    el.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    history.pushState(null, '', link.hash);
+    if (el.matches('summary') || el.tagName === 'SUMMARY') {
+      const details = el.parentElement;
+      if (details) details.open = true;
+    }
+  });
+
+  // 2. 滚动 reveal（产品板块淡入上移）
+  const revealEls = document.querySelectorAll('.entry');
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        reveal.unobserve(entry.target);
+      }
+    }
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+  revealEls.forEach(el => reveal.observe(el));
+
+  // 3. 光带动画：视口内才播放
+  const overlayStages = document.querySelectorAll('.hero-stage');
+  const visible = new Set();
+  const flowObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const svg = entry.target.querySelector('.light-overlay');
+      if (!svg) continue;
+      if (entry.isIntersecting) visible.add(svg);
+      else visible.delete(svg);
+      window.svgMotion.sync(svg, visible.has(svg), reduced.matches);
+    }
+  }, { rootMargin: '200px 0px' });
+  overlayStages.forEach(el => flowObserver.observe(el));
+
+  // 4. 封面标题渐入（页面加载后）
+  requestAnimationFrame(() => {
+    document.querySelector('.cover h1')?.classList.add('in-view');
+    setTimeout(() => document.querySelector('.cover-sub')?.classList.add('in-view'), 150);
+  });
+}
+
+async function render() {
+  const data = await loadProducts();
+  document.title = data.meta.title + ' | ' + data.meta.brand;
+
+  document.getElementById('cover-title').textContent = data.meta.coverTitle || data.meta.title;
+  document.getElementById('cover-sub').textContent = data.meta.subtitle || '';
+  document.getElementById('cover-edition').textContent = data.meta.edition || '';
+  document.getElementById('cover-tagline').textContent = data.meta.tagline || '';
+
+  if (data.meta.coverImage) {
+    const img = document.getElementById('cover-photo');
+    img.src = data.meta.coverImage;
+    img.style.display = 'block';
+  }
+
+  document.getElementById('directory-groups').innerHTML = buildDirectory(data);
+
+  const list = data.products;
+  document.getElementById('main').innerHTML = list.map((p, i) => entryHtml(p, i, data, list)).join('');
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  initMotion();
+}
+
+render();
