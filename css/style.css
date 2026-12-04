@@ -282,38 +282,6 @@ button { color: inherit; font: inherit; cursor: pointer; }
 /* ============ 产品条目 ============ */
 .entry { border-top: 1px solid var(--rule-strong); }
 
-/* hero 段 */
-.hero {
-  background: var(--ground);
-  padding: clamp(13px, 4.6vw, 29px) clamp(15px, 5.8vw, 37px) 0;
-  overflow: hidden;
-}
-.hero-top {
-  display: flex; align-items: center; justify-content: space-between;
-  padding-bottom: 9px; border-bottom: 1px solid var(--rule);
-}
-.hero-top .brandmark .logosvg { width: clamp(80px, 18vw, 118px); }
-.hero h2 {
-  margin: 11px 0 0;
-  font-family: var(--display); font-weight: 400;
-  font-size: var(--fs-product);
-  letter-spacing: var(--fs-product-ls); line-height: var(--fs-product-lh);
-}
-.hero-model {
-  color: var(--accent); margin: 6px 0 0;
-  font-size: var(--fs-caption); line-height: 1.2;
-  font-weight: 700; letter-spacing: 0.08em;
-}
-.hero-stage {
-  display: block;
-  width: calc(100% + clamp(30px, 11.6vw, 74px));
-  margin: 8px calc(-1 * clamp(15px, 5.8vw, 37px)) 0;
-}
-.hero-stage img {
-  display: block; width: 100%; height: auto;
-  max-height: 460px; object-fit: cover; object-position: center;
-}
-
 /* detail 段 */
 .detail {
   color: var(--paper); background: var(--ground);
@@ -476,19 +444,11 @@ button { color: inherit; font: inherit; cursor: pointer; }
 .entry { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,.61,.36,1); }
 .entry.in-view { opacity: 1; transform: translateY(0); }
 
-/* 主图流动光带 overlay */
-.hero-stage { position: relative; isolation: isolate; overflow: hidden; }
-.hero-stage img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; object-position: center; }
-.hero-stage .light-overlay {
-  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
-  mix-blend-mode: screen; opacity: .85;
-  color: var(--glow);
-}
+/* 主图流动光带 overlay（已随 hero 移除，光带动效保留待接入画廊） */
 
 @media (prefers-reduced-motion: reduce) {
   .cover h1, .cover-sub { opacity: 1; transform: none; transition: none; }
   .entry { opacity: 1; transform: none; transition: none; }
-  .hero-stage .light-overlay { display: none; }
 }
 
 footer {
@@ -508,9 +468,6 @@ footer {
   .directory ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .directory a { padding: 9px 10px; }
   .directory small { white-space: nowrap; }
-
-  /* hero 大图：去掉两侧负 margin 溢出，改为全宽安全 */
-  .hero-stage, .hero-top { width: auto; margin-inline: 0; }
 
   /* 事实栏：手机上价格独占一行，其余两两并排 */
   .facts { grid-template-columns: 1fr 1fr; }
@@ -533,5 +490,5 @@ footer {
   body { background: var(--outer); }
   .catalog { max-width: none; margin: 0; }
   .directory, .chapter-links { display: none; }
-  .cover, .hero, .detail { break-after: page; }
+  .cover, .detail { break-after: page; }
 }

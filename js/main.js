@@ -14,35 +14,6 @@ function categoryName(data, id) {
   return c || { id, name: id, en: '' };
 }
 
-// 产品主图上的流动光带 overlay（复刻 RIDE 的暖橙流光动效）
-function lightWaveOverlay(id) {
-  return `
-  <svg class="light-overlay" viewBox="0 0 440 440" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <radialGradient id="glow-${id}">
-        <stop offset="0" stop-color="currentColor" stop-opacity="0.8"/>
-        <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-      </radialGradient>
-      <filter id="blur-${id}"><feGaussianBlur stdDeviation="11"/></filter>
-    </defs>
-    <g class="ambient-light" filter="url(#blur-${id})">
-      <circle cx="110" cy="140" r="80" fill="url(#glow-${id})"
-        data-ride-motion="transform"
-        data-values="110 140;260 90;320 180;110 140"
-        data-duration="8.4" data-times="0;0.36;0.69;1"
-        data-splines="0.35 0 0.61 1;0.35 0 0.61 1;0.35 0 0.61 1"
-        data-transform="translate"/>
-    </g>
-    <path class="light-wave" fill="none" stroke="currentColor" stroke-width="1.6"
-      stroke-linecap="round" filter="url(#blur-${id})" opacity="0.55"
-      d="M-54 413 C40 393 91 305 164 266 C248 221 273 202 325 146 C369 98 418 70 500 83"
-      data-ride-motion="d"
-      data-values="M-54 413 C40 393 91 305 164 266 C248 221 273 202 325 146 C369 98 418 70 500 83;M-54 431 C42 410 84 341 167 268 C223 219 280 240 342 169 C395 106 418 68 500 71;M-54 395 C35 364 94 293 167 248 C249 198 276 224 335 158 C378 109 420 83 500 93;M-54 413 C40 393 91 305 164 266 C248 221 273 202 325 146 C369 98 418 70 500 83"
-      data-duration="8.4" data-times="0;0.29;0.63;1"
-      data-splines="0.37 0 0.60 1;0.35 0 0.63 1;0.37 0 0.60 1"/>
-  </svg>`;
-}
-
 function entryHtml(p, idx, data, list) {
   const cat = categoryName(data, p.category);
   const price = fmtPrice(p);
@@ -190,19 +161,7 @@ function initMotion() {
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
   revealEls.forEach(el => reveal.observe(el));
 
-  // 3. 光带动画：视口内才播放
-  const overlayStages = document.querySelectorAll('.hero-stage');
-  const visible = new Set();
-  const flowObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const svg = entry.target.querySelector('.light-overlay');
-      if (!svg) continue;
-      if (entry.isIntersecting) visible.add(svg);
-      else visible.delete(svg);
-      window.svgMotion.sync(svg, visible.has(svg), reduced.matches);
-    }
-  }, { rootMargin: '200px 0px' });
-  overlayStages.forEach(el => flowObserver.observe(el));
+  // 3. 光带动画已随 hero 移除，此处保留空占位便于后续接入画廊
 
   // 4. 封面标题渐入（页面加载后）
   requestAnimationFrame(() => {
