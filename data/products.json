@@ -13,9 +13,19 @@
         "en": "PROTECTION"
       },
       {
-        "id": "clothing",
-        "name": "服装",
-        "en": "APPAREL"
+        "id": "snowwear",
+        "name": "雪服",
+        "en": "OUTERWEAR"
+      },
+      {
+        "id": "down-liner",
+        "name": "羽绒内胆",
+        "en": "DOWN LINER"
+      },
+      {
+        "id": "down-jacket",
+        "name": "羽绒服",
+        "en": "DOWN JACKET"
       },
       {
         "id": "gloves",
@@ -24,13 +34,18 @@
       },
       {
         "id": "goggles",
-        "name": "滑雪镜",
+        "name": "雪镜",
         "en": "GOGGLES"
       },
       {
-        "id": "accessory",
-        "name": "配件",
-        "en": "ACCESSORIES"
+        "id": "collab",
+        "name": "联名款",
+        "en": "COLLAB"
+      },
+      {
+        "id": "other",
+        "name": "羊毛T恤及其他",
+        "en": "MORE"
       }
     ]
   },
@@ -40,7 +55,7 @@
       "name": "calm core wool 羊毛T恤",
       "en": "calm core",
       "series": "calm core 系列",
-      "category": "clothing",
+      "category": "other",
       "price": 499,
       "currency": "CNY",
       "sizes": [
@@ -64,7 +79,7 @@
       "name": "肩部耐磨拼接羊毛短袖",
       "en": "Playtop 联名羊毛短袖",
       "series": "Playtop 联名",
-      "category": "clothing",
+      "category": "collab",
       "price": 399,
       "currency": "CNY",
       "sizes": [
@@ -88,7 +103,7 @@
       "name": "可折叠羊毛运动帽",
       "en": "Playtop 联名羊毛运动帽",
       "series": "Playtop 联名",
-      "category": "accessory",
+      "category": "collab",
       "price": 299,
       "currency": "CNY",
       "sizes": [
@@ -541,7 +556,7 @@
       "name": "Mesh 羽绒内胆",
       "en": "Mesh Down Jacket",
       "series": "Mesh 系列",
-      "category": "clothing",
+      "category": "down-liner",
       "price": 698,
       "currency": "CNY",
       "sizes": [
@@ -574,7 +589,7 @@
       "name": "Mesh 羽绒七分裤",
       "en": "Mesh Cropped Down Pants",
       "series": "Mesh 系列",
-      "category": "clothing",
+      "category": "down-liner",
       "price": 598,
       "currency": "CNY",
       "sizes": [
@@ -607,7 +622,7 @@
       "name": "鹅绒服1000蓬",
       "en": "Apex Down Jacket 1000FP",
       "series": "APEX 系列",
-      "category": "clothing",
+      "category": "down-jacket",
       "price": 2198,
       "currency": "CNY",
       "sizes": [
@@ -636,7 +651,7 @@
       "name": "Aura 羽绒中间层",
       "en": "Aura Down Mid Layer",
       "series": "Aura 系列",
-      "category": "clothing",
+      "category": "down-jacket",
       "price": 798,
       "currency": "CNY",
       "sizes": [
@@ -664,7 +679,7 @@
       "name": "Pulse 羊毛滑雪袜",
       "en": "Pulse Line Wool Ski Socks",
       "series": "Pulse 系列",
-      "category": "accessory",
+      "category": "other",
       "price": 128,
       "currency": "CNY",
       "sizes": [

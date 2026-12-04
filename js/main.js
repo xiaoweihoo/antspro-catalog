@@ -51,10 +51,6 @@ function entryHtml(p, idx, data, list) {
   const images = p.images && p.images.length ? p.images : [p.image].filter(Boolean);
   const mainImg = images[0] || p.image || '';
 
-  const heroImg = mainImg
-    ? `<div class="hero-stage"><img src="${mainImg}" alt="${p.name}">${lightWaveOverlay(p.id)}</div>`
-    : '';
-
   let pictures = '';
   if (mainImg) {
     // 多图左右滑动画廊：所有图（含主图）都可滑动浏览
@@ -117,21 +113,10 @@ function entryHtml(p, idx, data, list) {
 
   return `
   <article class="entry" id="p-${p.id}">
-    <section class="hero">
-      <div class="hero-top">
-        <span class="brandmark">
-          <img class="logosvg" src="images/logo-lilac.png" alt="antspro">
-        </span>
-        <span class="edition">${cat.en}</span>
-      </div>
-      <h2 class="reveal">${p.name}</h2>
-      <div class="hero-model">${p.series || cat.name}</div>
-      ${heroImg}
-    </section>
-
     <section class="detail">
       <div class="detail-subheading">
         <h3>${p.name}</h3>
+        <div class="detail-model">${p.series || cat.name}</div>
         ${tagline}
       </div>
       <dl class="facts">
